@@ -22,6 +22,10 @@ def main() -> None:
     assert 1 <= len(REVIEW) <= 199
     assert "\n" not in REVIEW
     assert REVIEW.startswith("★★☆☆☆ ")
+    # The rating is part of the joke: two stars given, three buried.
+    assert REVIEW.count("★") == 2
+    assert REVIEW.count("☆") == 3
+    assert "$340" in REVIEW and "$12.99/month" in REVIEW
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(REVIEW)
